@@ -1,0 +1,59 @@
+dotnet --version
+psql --version
+node -v
+npm -v
+cd Desktop
+dotnet tool install --global dotnet-ef
+cd .NET-SimpleApp
+dotnet restore
+dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL
+dotnet ef migrations add InitialCreate
+mkdir Backend
+rmdir Backend
+cd ..
+dotnet new webapi -n Backend
+dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL
+cd Backend
+dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL
+dotnet remove package Npgsql.EntityFrameworkCore.PostgreSQL
+dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL --version 8.0.4
+dotnet restore
+dotnet ef migrations add InitialCreate
+dotnet add package Microsoft.EntityFrameworkCore.Design --version 8.0.4
+dotnet restore
+dotnet ef migrations add InitialCreate
+dotnet ef migrations add InitialCreate --context AppDbContext
+dotnet ef database update --context AppDbContext
+dotnet build
+dotnet clean
+dotnet restore
+dotnet build
+dotnet clean
+dotnet restore
+dotnet build
+dotnet ef dbcontext list
+dotnet ef migrations add InitialCreate --context AppDbContext
+dotnet ef database update --context AppDbContext
+DOSKEY
+DOSKEY HISTORY
+DOSKEY /h
+
+
+
+
+dotnet new webapi -n Backend
+cd Backend
+dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL --version 8.0.4
+dotnet add package Microsoft.EntityFrameworkCore.Design --version 8.0.4
+dotnet ef migrations add InitialCreate
+dotnet ef migrations add InitialCreate --context AppDbContext
+dotnet ef database update --context AppDbContext
+dotnet build
+dotnet clean
+dotnet restore
+dotnet ef dbcontext list
+
+npx create-react-app frontend
+cd frontend
+npm install
+npm start
